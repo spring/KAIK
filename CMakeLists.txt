@@ -3,12 +3,12 @@
 
 if(NOT WIN32)
 	add_definitions(-DLUA_USE_POSIX)
-endif()
+endif ()
 
 get_native_sources_recursive(luaSources "${CMAKE_SOURCE_DIR}/rts/lib/lua/src" "")
 
 set(mySourceDirRel         "") # Common values are "" or "src"
-set(additionalSources      ${luaSources} ${CMAKE_SOURCE_DIR}/rts/System/StringUtil)
+set(additionalSources      ${luaSources} ${CMAKE_SOURCE_DIR}/rts/System/StringUtil.cpp)
 ## FIXME:
 ##     "undefined symbol: _ZTIN4creg18IMemberRegistratorE"
 ##     ("typeinfo for creg::IMemberRegistrator") on dlopen
